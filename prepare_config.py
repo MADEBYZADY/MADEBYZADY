@@ -9,6 +9,9 @@ FOLDERS_ORDERED = [
     "ARTIMÖRA",
     "SUPPORT ZADY",
 ]
+SUBFOLDER_ORDER = {
+    "PHOTOGRAPHY": ["BP25", "IDCASH LISTENING PARTY", "KYOTO MAY 26", "FEITH SEPT 25"],
+}
 FOLDER_DESCRIPTIONS = {
     "ACCOUNTS": "ALL MY LINKS.",
     "PERSONAL WORK": "MY OWN PROJECTS.", 
@@ -71,7 +74,14 @@ for folder_name in FOLDERS_ORDERED: #os.listdir("virtual_desktop"):
         continue
 
     files = []
-    for filename in os.listdir(folder_path):
+    folder_entries = os.listdir(folder_path)
+    if folder_name in SUBFOLDER_ORDER:
+        order = SUBFOLDER_ORDER[folder_name]
+        folder_entries = sorted(
+            folder_entries,
+            key=lambda x: order.index(x) if x in order else len(order)
+        )
+    for filename in folder_entries:
         if os.path.isfile(os.path.join(folder_path, filename)):
             if folder_name == "ACCOUNTS":
                 with open(os.path.join(folder_path, filename), "r", encoding="utf-8") as f:
