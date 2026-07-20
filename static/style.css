@@ -52,6 +52,10 @@ body {
   }
 }
 
+.window-body img {
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   body {
     background-size: 150vw auto;
