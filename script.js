@@ -560,7 +560,7 @@ function openCapeesh(icon) {
 
     if (window.mountCD) return start();
     const script = document.createElement('script');
-    script.src = 'static/cd/cd-mockup.js?v=8';
+    script.src = 'static/cd/cd-mockup.js?v=9';
     script.onload = start;
     script.onerror = () => {
         script.remove();

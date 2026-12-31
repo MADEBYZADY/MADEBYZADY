@@ -70,7 +70,7 @@ button:focus-visible{outline:1px dotted #000;outline-offset:-5px}
 .float,a.float{text-transform:uppercase;touch-action:manipulation}
 @media (pointer:coarse){button.float,a.float{min-height:40px;display:flex;align-items:center}}
 .narrow .stage{aspect-ratio:1}.narrow .case{top:calc(var(--u)*87)}
-.narrow .read{align-items:flex-start;padding-top:2%;box-sizing:border-box}.narrow .spread{width:84%;aspect-ratio:1}.narrow .pg.l{display:none}.narrow .pg{width:100%}
+.narrow .spread{width:96%}
 .narrow .big{height:64%;top:40%}
 .narrow .foc .back{top:93%!important}
 .narrow .foc a:nth-of-type(1){left:19%!important;top:81%!important}
@@ -81,6 +81,8 @@ a.float{text-decoration:none;background:#c0c0c0;color:#000;padding:4px 10px;bord
 .zoom{position:absolute;inset:0;overflow:auto;background:#0000FF;display:none;cursor:zoom-out;z-index:8}
 .zoom img{width:100%;min-width:600px;margin:auto}
 
+.case,.case *{pointer-events:none}.case .front,.case .bk,.case .disc{pointer-events:auto}
+.rearview .lid{visibility:hidden}
 .disc{transition-duration:.83s}
 .big{transition-duration:.5s}
 .foc{--t:.5s}
@@ -112,10 +114,10 @@ const $=s=>R.querySelector(s),w=$('.w'),stage=$('.stage'),box=$('.case'),acts=$(
 const has=c=>w.classList.contains(c),wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 let ry=-20,v=0,busy=false,dragged=false,narrow=false,held=false,last=0;
 let V;
-function views(){v=0;if(narrow)V=Array.from({length:24},(_,i)=>[0,i+1]);
- else{V=[[0,1]];for(let i=2;i<24;i+=2)V.push([i,i+1]);V.push([24,0])}}
+function views(){v=0;V=[[0,1]];for(let i=2;i<24;i+=2)V.push([i,i+1]);V.push([24,0])}
 views();
-function pose(){box.style.transform=has('open')?`translateX(calc(var(--u)*64)) rotateX(10deg)`:`${narrow?'scale3d(1.4,1.4,1.4) ':''}rotateX(-8deg) rotateY(${ry}deg)`}
+function pose(){box.style.transform=has('open')?`translateX(calc(var(--u)*64)) rotateX(10deg)`:`${narrow?'scale3d(1.4,1.4,1.4) ':''}rotateX(-8deg) rotateY(${ry}deg)`;
+ w.classList.toggle('rearview',!has('open')&&Math.cos(ry*Math.PI/180)<-.1)}
 const set=(e,n)=>n?e.src=pg(n):e.removeAttribute('src');
 const show=()=>{set(L,V[v][0]);set(Rt,V[v][1])};
 function rect(e){const a=e.getBoundingClientRect(),s=stage.getBoundingClientRect();
@@ -136,7 +138,7 @@ async function closeBook(){
  const f=await fly(true);f.remove();bk.style.visibility='';
 }
 async function flip(d){
- if(!V[v+d])return;if(narrow){v+=d;show();return}
+ if(!V[v+d])return;
  const next=V[v+d],fwd=d>0,leaf=document.createElement('img'),a=fwd?90:-90;
  const half=(left,origin)=>{leaf.style.left=left;leaf.style.transformOrigin=origin};
  leaf.className='leaf';leaf.src=pg(V[v][fwd?1:0]);half(fwd?'50%':'0',fwd?'0 50%':'100% 50%');
