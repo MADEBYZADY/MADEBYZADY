@@ -742,3 +742,8 @@ button.active {
     color: #ffffff;
     border-color: #ffffff;
 }
+
+/* CAPEESH CD */
+.cd-mount {
+    background: #0000FF;
+}
